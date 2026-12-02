@@ -36,3 +36,17 @@ export function useFormattedNow(format: (d: Date) => string) {
     () => "",
   );
 }
+
+function subscribeVisibility(cb: () => void) {
+  document.addEventListener("visibilitychange", cb);
+  return () => document.removeEventListener("visibilitychange", cb);
+}
+
+/** True while the tab is visible — used to pause timers and rAF loops in background tabs. */
+export function useDocumentVisible() {
+  return useSyncExternalStore(
+    subscribeVisibility,
+    () => document.visibilityState === "visible",
+    () => true,
+  );
+}

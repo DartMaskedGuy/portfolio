@@ -27,16 +27,18 @@ function isTheme(value: string | null | undefined): value is Theme {
   return value === "light" || value === "dim" || value === "dark";
 }
 
+// Storage is the source of truth; the attribute is only a mirror. Reading the
+// attribute first let the hydration render (server snapshot "dark") overwrite a
+// saved theme on every reload.
 function getClientTheme(): Theme {
-  const attr = document.documentElement.dataset.theme;
-  if (isTheme(attr)) return attr;
   try {
     const saved = localStorage.getItem(THEME_STORAGE_KEY);
     if (isTheme(saved)) return saved;
   } catch {
     // Ignore storage errors
   }
-  return "dark";
+  const attr = document.documentElement.dataset.theme;
+  return isTheme(attr) ? attr : "dark";
 }
 
 function subscribeTheme(callback: () => void) {
@@ -55,9 +57,11 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const theme = useSyncExternalStore<Theme>(subscribeTheme, getClientTheme, () => "dark");
 
   useEffect(() => {
-    document.documentElement.dataset.theme = theme;
+    // Mirror the real client theme — never the server snapshot used during hydration.
+    const actual = getClientTheme();
+    document.documentElement.dataset.theme = actual;
     const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
-    if (meta) meta.content = THEME_META_COLOR[theme];
+    if (meta) meta.content = THEME_META_COLOR[actual];
   }, [theme]);
 
   const setTheme = useCallback((next: Theme) => {
