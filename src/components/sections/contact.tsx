@@ -17,7 +17,7 @@ export function Contact() {
       />
       <div className="container-x">
         <SectionLabel index="05">Contact</SectionLabel>
-        <h2 className="max-w-5xl text-balance text-[clamp(2.75rem,8vw,7.5rem)] font-semibold leading-[0.95] tracking-[-0.045em]">
+        <h2 className="max-w-4xl text-balance text-[clamp(2rem,4.4vw,3.75rem)] font-semibold leading-[1.02] tracking-[-0.035em]">
           <SplitText
             text="Building something real-time? Let's talk."
               accentWords={["real-time?"]}
@@ -160,9 +160,9 @@ function ContactForm() {
             type="submit"
             className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-accent px-6 py-3.5 text-sm font-semibold text-accent-ink"
           >
-            <span className="absolute inset-0 -translate-x-full bg-white transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-0" />
-            <span className="relative">Send message</span>
-            <Send className="relative size-4 transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-1" />
+            <span className="absolute inset-0 -translate-x-full bg-fg transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-0" />
+            <span className="relative transition-colors duration-500 group-hover:text-bg">Send message</span>
+            <Send className="relative size-4 transition-all duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-1 group-hover:text-bg" />
           </button>
         </Magnetic>
       </div>

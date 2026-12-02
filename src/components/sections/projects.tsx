@@ -23,7 +23,7 @@ export function Projects() {
       <div className="container-x">
         <SectionLabel index="04">Selected work</SectionLabel>
         <div className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
-          <h2 className="text-balance text-[clamp(2.25rem,5.5vw,4.75rem)] font-semibold leading-[1] tracking-[-0.04em]">
+          <h2 className="text-balance text-[clamp(1.875rem,4vw,3.25rem)] font-semibold leading-[1.05] tracking-[-0.035em]">
             <SplitText
               text="Shipped products, not side projects."
               accentWords={["products,"]}
@@ -89,7 +89,7 @@ function ProjectCard({
   return (
     <div
       ref={cardRef}
-      className={cn(stacked ? "sticky h-[100svh] max-h-[860px] pt-[12vh]" : "mb-6")}
+      className={cn(stacked ? "sticky min-h-[82svh] pt-[10vh] pb-8" : "mb-6")}
       style={stacked ? { top: `${index * 1.75}rem` } : undefined}
     >
       <motion.div
@@ -100,7 +100,7 @@ function ProjectCard({
       >
       <motion.article
         style={stacked ? { scale, transformOrigin: "top center" } : undefined}
-        className="relative overflow-hidden rounded-[2rem] border border-line-strong bg-bg-elevated lg:h-[min(72vh,640px)]"
+        className="relative overflow-hidden rounded-[2rem] border border-line-strong bg-bg-elevated lg:min-h-[min(68vh,560px)]"
       >
         {/* Accent glow */}
         <div
@@ -112,7 +112,7 @@ function ProjectCard({
         />
         <div aria-hidden className="grid-lines absolute inset-0 opacity-40" />
 
-        <div className="relative grid h-full gap-10 p-6 sm:p-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-6 lg:p-14">
+        <div className="relative grid h-full gap-8 p-6 sm:p-10 lg:min-h-[min(68vh,560px)] lg:grid-cols-[1.15fr_0.85fr] lg:gap-8 lg:p-10 xl:p-12">
           <div className="flex flex-col">
             <div className="flex items-center gap-3 font-mono text-xs text-fg-subtle">
               <span className="shrink-0 whitespace-nowrap text-fg">
@@ -123,18 +123,18 @@ function ProjectCard({
               <span className="uppercase tracking-wider">{project.category}</span>
             </div>
 
-            <h3 className="mt-6 text-[clamp(2.25rem,5vw,4rem)] font-semibold leading-[0.95] tracking-[-0.04em]">
+            <h3 className="mt-5 text-[clamp(1.625rem,3vw,2.5rem)] font-semibold leading-[1.02] tracking-[-0.035em]">
               {project.title}
             </h3>
 
-            <div className="mt-4 inline-flex w-fit items-center gap-2 rounded-full border border-line px-3 py-1 text-xs text-fg-muted">
+            <div className="mt-3.5 inline-flex w-fit items-center gap-2 rounded-full border border-line px-3 py-1 text-xs text-fg-muted">
               <span className="size-1.5 rounded-full" style={{ backgroundColor: project.accent }} />
               {project.status}
             </div>
 
-            <p className="mt-6 max-w-lg text-base leading-relaxed text-fg-muted md:text-[17px]">{project.summary}</p>
+            <p className="mt-5 max-w-lg text-base leading-relaxed text-fg-muted md:text-[17px]">{project.summary}</p>
 
-            <ul className="mt-6 grid gap-2.5">
+            <ul className="mt-5 grid gap-2">
               {project.highlights.map((h) => (
                 <li key={h} className="flex items-center gap-3 text-sm">
                   <span
@@ -148,10 +148,10 @@ function ProjectCard({
               ))}
             </ul>
 
-            <div className="mt-auto flex flex-wrap items-end justify-between gap-6 pt-10">
+            <div className="mt-auto flex flex-wrap items-center justify-between gap-4 pt-6">
               <div className="flex flex-wrap gap-2">
                 {project.stack.map((t) => (
-                  <span key={t} className="rounded-full border border-line bg-white/[0.02] px-3 py-1 font-mono text-[11px] text-fg-muted">
+                  <span key={t} className="rounded-full border border-line bg-[var(--glass)] px-3 py-1 font-mono text-[11px] text-fg-muted">
                     {t}
                   </span>
                 ))}
@@ -211,7 +211,7 @@ function ProjectCard({
 
         {/* Dim overlay as the next card stacks on top */}
         {stacked && (
-          <motion.div aria-hidden className="pointer-events-none absolute inset-0 bg-black" style={{ opacity: dim }} />
+          <motion.div aria-hidden className="pointer-events-none absolute inset-0 bg-bg" style={{ opacity: dim }} />
         )}
       </motion.article>
       </motion.div>
@@ -232,7 +232,7 @@ function MoreWork() {
             <div className="group relative grid gap-3 overflow-hidden border-b border-line py-8 md:grid-cols-[3rem_1.1fr_1.4fr_auto] md:items-center md:gap-8">
               <span
                 aria-hidden
-                className="absolute inset-0 origin-bottom scale-y-0 bg-white/[0.025] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-y-100"
+                className="absolute inset-0 origin-bottom scale-y-0 bg-[var(--glass)] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-y-100"
               />
               <span className="relative font-mono text-xs text-fg-subtle">{String(i + 1).padStart(2, "0")}</span>
               <div className="relative transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-2">

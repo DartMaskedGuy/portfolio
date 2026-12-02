@@ -74,8 +74,8 @@ export function Cursor() {
           height: ringSize,
           opacity: visible ? 1 : 0,
           scale: pressed ? 0.85 : 1,
-          backgroundColor: label ? "rgba(84,197,248,1)" : hovering ? "rgba(255,255,255,0.06)" : "rgba(255,255,255,0)",
-          borderColor: label ? "rgba(84,197,248,0)" : hovering ? "rgba(255,255,255,0.5)" : "rgba(255,255,255,0.25)",
+          backgroundColor: label ? "var(--accent)" : hovering ? "var(--glass-strong)" : "transparent",
+          borderColor: label ? "transparent" : hovering ? "var(--fg-muted)" : "var(--line-strong)",
         }}
         transition={{ type: "spring", stiffness: 400, damping: 30 }}
       >

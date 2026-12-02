@@ -269,6 +269,29 @@ export const featuredProjects: FeaturedProject[] = [
     ],
   },
   {
+    slug: "wisewinn",
+    title: "Wisewinn",
+    category: "Gaming",
+    status: "Live",
+    summary:
+      "The interactive companion to Nigeria's first fully interactive TV game show. Viewers watch, play along in real time and win — with synced questions, countdowns, result reveals and leaderboards.",
+    highlights: [
+      "Real-time multiplayer gameplay over Ably",
+      "HLS live streaming with retry state machine",
+      "Paystack-powered ticket payments",
+    ],
+    stack: ["Flutter", "BLoC", "Ably", "Paystack", "Firebase"],
+    image: "/projects/salary4life.webp",
+    imageAlt: "Salary for Life app home screen showing the Hustle TV show, Hustle Numbers, Watch Ticket and Live Flip games",
+    accent: "#F5B544",
+    links: [
+      {
+        label: "Google Play",
+        href: "https://play.google.com/store/apps/details?id=com.salary4.life&pcampaignid=web_share",
+      },
+    ],
+  },
+  {
     slug: "smart-assist",
     title: "Smart Assist",
     category: "AI · Productivity",

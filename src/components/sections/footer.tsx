@@ -62,7 +62,7 @@ export function Footer() {
         whileInView={{ opacity: 1, y: "0%" }}
         viewport={{ once: true, amount: 0.3 }}
         transition={{ duration: 1.4, ease: EASE }}
-        className="mt-16 select-none whitespace-nowrap text-center text-[15.5vw] font-semibold leading-[0.8] tracking-[-0.06em] bg-[linear-gradient(180deg,rgba(255,255,255,0.22),rgba(255,255,255,0.03))] bg-clip-text text-transparent"
+        className="mt-16 select-none whitespace-nowrap text-center text-[clamp(3rem,10.5vw,9rem)] font-semibold leading-[0.85] tracking-[-0.05em] bg-[linear-gradient(180deg,var(--wordmark-from),var(--wordmark-to))] bg-clip-text text-transparent"
       >
         {site.handle}
       </motion.p>

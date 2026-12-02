@@ -76,7 +76,7 @@ export function Hero() {
       <div className="container-x grid w-full items-center gap-16 lg:grid-cols-[1.35fr_0.65fr] lg:gap-10">
         <motion.div style={{ y: contentY, opacity: contentOpacity }}>
           {/* Availability */}
-          <motion.div {...show(0.1)} className="mb-8 inline-flex items-center gap-2.5 rounded-full border border-line-strong bg-white/[0.03] py-1.5 pl-2.5 pr-4 text-xs text-fg-muted backdrop-blur-md">
+          <motion.div {...show(0.1)} className="mb-8 inline-flex items-center gap-2.5 rounded-full border border-line-strong bg-[var(--glass)] py-1.5 pl-2.5 pr-4 text-xs text-fg-muted backdrop-blur-md">
             <span className="pulse-dot size-2 rounded-full bg-success" />
             Available for new opportunities
             <span className="text-fg-subtle">·</span>
@@ -84,7 +84,7 @@ export function Hero() {
           </motion.div>
 
           {/* Name */}
-          <h1 className="text-[clamp(3.1rem,10.5vw,9.5rem)] font-semibold leading-[0.88] tracking-[-0.045em]">
+          <h1 className="text-[clamp(2.5rem,6vw,5.25rem)] font-semibold leading-[0.94] tracking-[-0.04em]">
             <span className="sr-only">
               {site.name} — {site.role}
             </span>
@@ -142,16 +142,16 @@ export function Hero() {
                 }}
                 className="group relative flex items-center gap-2 overflow-hidden rounded-full bg-accent px-6 py-3.5 text-sm font-semibold text-accent-ink"
               >
-                <span className="absolute inset-0 -translate-x-full bg-white transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-0" />
-                <span className="relative">View selected work</span>
-                <ArrowUpRight className="relative size-4 transition-transform duration-500 group-hover:rotate-45" />
+                <span className="absolute inset-0 -translate-x-full bg-fg transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-0" />
+                <span className="relative transition-colors duration-500 group-hover:text-bg">View selected work</span>
+                <ArrowUpRight className="relative size-4 transition-all duration-500 group-hover:rotate-45 group-hover:text-bg" />
               </a>
             </Magnetic>
             <Magnetic>
               <a
                 href={site.resume}
                 download
-                className="group flex items-center gap-2 rounded-full border border-line-strong bg-white/[0.03] px-6 py-3.5 text-sm font-medium backdrop-blur-md transition-colors hover:border-fg/40 hover:bg-white/[0.06]"
+                className="group flex items-center gap-2 rounded-full border border-line-strong bg-[var(--glass)] px-6 py-3.5 text-sm font-medium backdrop-blur-md transition-colors hover:border-fg/40 hover:bg-[var(--glass-strong)]"
               >
                 <Download className="size-4 transition-transform duration-300 group-hover:translate-y-0.5" />
                 Download résumé

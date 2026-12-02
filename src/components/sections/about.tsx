@@ -11,7 +11,7 @@ export function About() {
 
         <ScrollText
           text={about.statement}
-          className="max-w-5xl text-balance text-[clamp(1.75rem,4.2vw,3.6rem)] font-medium leading-[1.12] tracking-[-0.03em]"
+          className="max-w-5xl text-balance text-[clamp(1.375rem,2.6vw,2.25rem)] font-medium leading-[1.2] tracking-[-0.025em]"
         />
 
         <div className="mt-20 grid gap-14 lg:mt-28 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
@@ -55,7 +55,7 @@ export function About() {
           {about.strengths.map((s, i) => (
             <Reveal key={s.title} delay={i * 0.08} className="h-full">
               <SpotlightCard className="h-full p-7">
-                <span className="grid size-11 place-items-center rounded-2xl border border-line-strong bg-white/[0.03] text-lg text-accent transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110">
+                <span className="grid size-11 place-items-center rounded-2xl border border-line-strong bg-[var(--glass)] text-lg text-accent transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110">
                   {strengthIcons[i]}
                 </span>
                 <h3 className="mt-8 text-lg font-medium tracking-tight">{s.title}</h3>

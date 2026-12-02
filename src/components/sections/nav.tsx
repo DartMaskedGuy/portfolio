@@ -8,6 +8,7 @@ import { EASE, cn } from "@/lib/utils";
 import { useIntroDone } from "@/components/providers/intro";
 import { useScrollLock, useSmoothScroll } from "@/components/providers/smooth-scroll";
 import { Magnetic } from "@/components/ui/motion-primitives";
+import { ThemeSwitcher } from "@/components/ui/theme-switcher";
 
 export function Nav() {
   const ready = useIntroDone();
@@ -93,7 +94,7 @@ export function Nav() {
             aria-label="Primary"
             className={cn(
               "hidden items-center rounded-full border p-1 backdrop-blur-xl transition-[background-color,border-color] duration-500 md:flex",
-              scrolled ? "border-line-strong bg-bg/70" : "border-line bg-white/[0.02]",
+              scrolled ? "border-line-strong bg-bg/75" : "border-line bg-[var(--glass)]",
             )}
           >
             {nav.map((item) => (
@@ -110,7 +111,7 @@ export function Nav() {
                 {active === item.id && (
                   <motion.span
                     layoutId="nav-active"
-                    className="absolute inset-0 rounded-full bg-white/[0.08]"
+                    className="absolute inset-0 rounded-full bg-[var(--glass-strong)]"
                     transition={{ type: "spring", stiffness: 380, damping: 32 }}
                   />
                 )}
@@ -120,6 +121,7 @@ export function Nav() {
           </nav>
 
           <div className="relative z-10 flex items-center gap-2">
+            <ThemeSwitcher />
             <Magnetic strength={0.25} className="hidden sm:inline-block">
               <a
                 href={site.resume}

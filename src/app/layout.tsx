@@ -5,6 +5,7 @@ import { site } from "@/content/site";
 import { introBootScript } from "@/lib/intro-script";
 import { SmoothScroll } from "@/components/providers/smooth-scroll";
 import { IntroProvider } from "@/components/providers/intro";
+import { ThemeProvider } from "@/components/providers/theme";
 import { Cursor } from "@/components/ui/cursor";
 import { ScrollProgress } from "@/components/ui/scroll-progress";
 import "./globals.css";
@@ -59,7 +60,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: "#07080a",
-  colorScheme: "dark",
+  colorScheme: "dark light",
 };
 
 const personJsonLd = {
@@ -101,13 +102,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <MotionConfig reducedMotion="user">
-          <SmoothScroll>
-            <IntroProvider>
-              <ScrollProgress />
-              {children}
-              <Cursor />
-            </IntroProvider>
-          </SmoothScroll>
+          <ThemeProvider>
+            <SmoothScroll>
+              <IntroProvider>
+                <ScrollProgress />
+                {children}
+                <Cursor />
+              </IntroProvider>
+            </SmoothScroll>
+          </ThemeProvider>
         </MotionConfig>
         <div aria-hidden className="grain" />
       </body>

@@ -16,7 +16,7 @@ export function Experience() {
       <div className="container-x grid gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
         <div className="lg:sticky lg:top-32 lg:self-start">
           <SectionLabel index="03">Experience</SectionLabel>
-          <h2 className="text-balance text-[clamp(2.25rem,5vw,4.25rem)] font-semibold leading-[1] tracking-[-0.04em]">
+          <h2 className="text-balance text-[clamp(1.875rem,4vw,3.25rem)] font-semibold leading-[1.05] tracking-[-0.035em]">
             <SplitText
               text="Four years. Three industries. One discipline."
               accentWords={["discipline."]}

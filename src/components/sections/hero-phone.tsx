@@ -213,7 +213,7 @@ function FloatChip({ children, className, delay }: { children: React.ReactNode; 
   return (
     <motion.div
       className={cn(
-        "absolute z-10 flex items-center gap-2 whitespace-nowrap rounded-full border border-white/10 bg-[#0d1014]/80 px-3 py-1.5 font-mono text-[10px] text-fg-muted shadow-2xl backdrop-blur-xl sm:text-[11px]",
+        "absolute z-10 flex items-center gap-2 whitespace-nowrap rounded-full border border-line-strong bg-bg-elevated/85 px-3 py-1.5 font-mono text-[10px] text-fg-muted shadow-2xl backdrop-blur-xl sm:text-[11px]",
         className,
       )}
       animate={{ y: [0, -10, 0] }}

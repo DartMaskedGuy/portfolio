@@ -210,7 +210,7 @@ export function SpotlightCard({
   );
   const border = useTransform(
     [mx, my],
-    ([x, y]) => `radial-gradient(260px circle at ${x}px ${y}px, rgba(255,255,255,0.28), transparent 70%)`,
+    ([x, y]) => `radial-gradient(260px circle at ${x}px ${y}px, var(--spotlight-border), transparent 70%)`,
   );
 
   return (

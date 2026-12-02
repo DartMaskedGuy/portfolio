@@ -8,7 +8,7 @@ export function Skills() {
         <SectionLabel index="02">Skills</SectionLabel>
 
         <div className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
-          <h2 className="text-balance text-[clamp(2.25rem,5.5vw,4.75rem)] font-semibold leading-[1] tracking-[-0.04em]">
+          <h2 className="text-balance text-[clamp(1.875rem,4vw,3.25rem)] font-semibold leading-[1.05] tracking-[-0.035em]">
             <SplitText
               text="A toolkit built for shipping, not demoing."
               accentWords={["shipping,"]}
