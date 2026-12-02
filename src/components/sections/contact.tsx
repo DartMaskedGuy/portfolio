@@ -125,17 +125,37 @@ function EmailCopy() {
 
 function ContactForm() {
   const [sent, setSent] = useState(false);
+  const [copiedMsg, setCopiedMsg] = useState(false);
 
-  const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const data = new FormData(e.currentTarget);
+  const buildPayload = (form: HTMLFormElement) => {
+    const data = new FormData(form);
     const name = String(data.get("name") ?? "").trim();
     const email = String(data.get("email") ?? "").trim();
     const message = String(data.get("message") ?? "").trim();
-    const subject = `Portfolio enquiry from ${name}`;
+    const subject = `Portfolio enquiry from ${name || "Visitor"}`;
     const body = `${message}\n\n— ${name}${email ? ` (${email})` : ""}`;
+    return { subject, body };
+  };
+
+  const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const { subject, body } = buildPayload(e.currentTarget);
     window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     setSent(true);
+  };
+
+  const onCopyMessage = async (e: React.MouseEvent<HTMLButtonElement>) => {
+    const form = e.currentTarget.form;
+    if (!form) return;
+    const { subject, body } = buildPayload(form);
+    try {
+      await navigator.clipboard.writeText(`To: ${site.email}\nSubject: ${subject}\n\n${body}`);
+      setCopiedMsg(true);
+      window.setTimeout(() => setCopiedMsg(false), 2200);
+    } catch {
+      // Fallback: focus mailto
+      window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    }
   };
 
   return (
@@ -153,18 +173,32 @@ function ContactForm() {
 
       <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
         <p className="text-xs text-fg-subtle" aria-live="polite">
-          {sent ? "Opening your email app…" : "Opens your email app with everything pre-filled."}
+          {copiedMsg
+            ? "Message & email copied to clipboard."
+            : sent
+              ? "Opening your email app… Or copy the message if nothing opened."
+              : "Opens your email app, or copy the message directly."}
         </p>
-        <Magnetic strength={0.3}>
+        <div className="flex flex-wrap items-center gap-2.5">
           <button
-            type="submit"
-            className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-accent px-6 py-3.5 text-sm font-semibold text-accent-ink"
+            type="button"
+            onClick={onCopyMessage}
+            className="inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-[var(--glass)] px-4 py-3 text-xs font-medium text-fg-muted transition-colors hover:border-fg/40 hover:text-fg"
           >
-            <span className="absolute inset-0 -translate-x-full bg-fg transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-0" />
-            <span className="relative transition-colors duration-500 group-hover:text-bg">Send message</span>
-            <Send className="relative size-4 transition-all duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-1 group-hover:text-bg" />
+            {copiedMsg ? <Check className="size-3.5 text-success" /> : <Copy className="size-3.5" />}
+            {copiedMsg ? "Copied" : "Copy message"}
           </button>
-        </Magnetic>
+          <Magnetic strength={0.3}>
+            <button
+              type="submit"
+              className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-accent px-6 py-3.5 text-sm font-semibold text-accent-ink"
+            >
+              <span className="absolute inset-0 -translate-x-full bg-fg transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-0" />
+              <span className="relative transition-colors duration-500 group-hover:text-bg">Send message</span>
+              <Send className="relative size-4 transition-all duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-1 group-hover:text-bg" />
+            </button>
+          </Magnetic>
+        </div>
       </div>
     </form>
   );

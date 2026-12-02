@@ -190,22 +190,28 @@ export function Nav() {
               ))}
             </nav>
             <motion.div
-              className="container-x flex flex-wrap gap-x-6 gap-y-2 pb-10 text-sm text-fg-muted"
+              className="container-x space-y-5 pb-10 text-sm text-fg-muted"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.6, delay: 0.5 }}
             >
-              <a href={site.resume} target="_blank" rel="noopener noreferrer" className="text-fg">
-                Résumé ↗
-              </a>
-              {socials
-                .filter((s) => s.key !== "email")
-                .map((s) => (
-                  <a key={s.key} href={s.href} target="_blank" rel="noopener noreferrer">
-                    {s.label}
-                  </a>
-                ))}
+              <div className="flex items-center justify-between border-t border-line pt-5">
+                <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-fg-subtle">Theme</span>
+                <ThemeSwitcher showLabels layoutId="theme-pill-mobile" />
+              </div>
+              <div className="flex flex-wrap gap-x-6 gap-y-2">
+                <a href={site.resume} target="_blank" rel="noopener noreferrer" className="text-fg">
+                  Résumé ↗
+                </a>
+                {socials
+                  .filter((s) => s.key !== "email")
+                  .map((s) => (
+                    <a key={s.key} href={s.href} target="_blank" rel="noopener noreferrer">
+                      {s.label}
+                    </a>
+                  ))}
+              </div>
             </motion.div>
           </motion.div>
         )}

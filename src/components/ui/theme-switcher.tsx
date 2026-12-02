@@ -11,7 +11,15 @@ const THEMES: { id: Theme; label: string; icon: typeof Sun }[] = [
   { id: "dark", label: "Dark", icon: Moon },
 ];
 
-export function ThemeSwitcher({ className }: { className?: string }) {
+export function ThemeSwitcher({
+  className,
+  showLabels = false,
+  layoutId = "theme-pill",
+}: {
+  className?: string;
+  showLabels?: boolean;
+  layoutId?: string;
+}) {
   const { theme, setTheme } = useTheme();
 
   return (
@@ -35,18 +43,20 @@ export function ThemeSwitcher({ className }: { className?: string }) {
             title={`${label} theme`}
             onClick={() => setTheme(id)}
             className={cn(
-              "relative grid size-7 place-items-center rounded-full transition-colors duration-200",
+              "relative inline-flex items-center justify-center gap-1.5 rounded-full transition-colors duration-200",
+              showLabels ? "px-3 py-1.5 text-xs font-medium" : "size-7",
               active ? "text-fg" : "text-fg-subtle hover:text-fg",
             )}
           >
             {active && (
               <motion.span
-                layoutId="theme-pill"
+                layoutId={layoutId}
                 className="absolute inset-0 rounded-full bg-[var(--glass-strong)] ring-1 ring-line-strong"
                 transition={{ type: "spring", stiffness: 420, damping: 32 }}
               />
             )}
             <Icon className="relative size-3.5" strokeWidth={2} />
+            {showLabels && <span className="relative">{label}</span>}
           </button>
         );
       })}

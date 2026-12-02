@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion, useScroll, useTransform, type MotionValue } from "motion/react";
-import { ArrowUpRight, Check, X } from "lucide-react";
+import { ArrowUpRight, Check, ChevronDown, X } from "lucide-react";
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { featuredProjects, moreProjects, type FeaturedProject } from "@/content/site";
@@ -172,7 +172,14 @@ function ProjectCard({
                   ))}
                 </div>
               ) : (
-                <span className="font-mono text-[11px] uppercase tracking-wider text-fg-subtle">Details on request</span>
+                <button
+                  type="button"
+                  onClick={onOpen}
+                  className="group inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-[var(--glass)] px-4 py-2 text-sm font-medium text-fg transition-colors hover:border-accent hover:text-accent"
+                >
+                  Case study
+                  <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:rotate-45" />
+                </button>
               )}
             </div>
           </div>
@@ -220,6 +227,8 @@ function ProjectCard({
 }
 
 function MoreWork() {
+  const [expanded, setExpanded] = useState<string | null>(null);
+
   return (
     <div className="mt-28 lg:mt-36">
       <Reveal className="flex items-end justify-between gap-6 border-b border-line pb-6">
@@ -227,29 +236,61 @@ function MoreWork() {
         <span className="font-mono text-xs text-fg-subtle">{String(moreProjects.length).padStart(2, "0")} projects</span>
       </Reveal>
       <ul>
-        {moreProjects.map((p, i) => (
-          <Reveal as="li" key={p.title} delay={i * 0.06} y={20}>
-            <div className="group relative grid gap-3 overflow-hidden border-b border-line py-8 md:grid-cols-[3rem_1.1fr_1.4fr_auto] md:items-center md:gap-8">
-              <span
-                aria-hidden
-                className="absolute inset-0 origin-bottom scale-y-0 bg-[var(--glass)] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-y-100"
-              />
-              <span className="relative font-mono text-xs text-fg-subtle">{String(i + 1).padStart(2, "0")}</span>
-              <div className="relative transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-2">
-                <p className="text-2xl font-medium tracking-tight md:text-3xl">{p.title}</p>
-                <p className="mt-1 font-mono text-[11px] uppercase tracking-wider text-accent">{p.category}</p>
+        {moreProjects.map((p, i) => {
+          const isOpen = expanded === p.title;
+          return (
+            <Reveal as="li" key={p.title} delay={i * 0.06} y={20}>
+              <div className="group relative overflow-hidden border-b border-line">
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute inset-0 origin-bottom scale-y-0 bg-[var(--glass)] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-y-100"
+                />
+                <button
+                  type="button"
+                  onClick={() => setExpanded(isOpen ? null : p.title)}
+                  aria-expanded={isOpen}
+                  className="relative grid w-full gap-3 py-8 text-left md:grid-cols-[3rem_1.1fr_1.4fr_auto] md:items-center md:gap-8"
+                >
+                  <span className="font-mono text-xs text-fg-subtle">{String(i + 1).padStart(2, "0")}</span>
+                  <div className="transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-2">
+                    <p className="text-2xl font-medium tracking-tight md:text-3xl">{p.title}</p>
+                    <p className="mt-1 font-mono text-[11px] uppercase tracking-wider text-accent">{p.category}</p>
+                  </div>
+                  <p className="text-sm leading-relaxed text-fg-muted md:text-base">{p.summary}</p>
+                  <div className="flex flex-wrap items-center gap-2 md:justify-end">
+                    {p.stack.map((t) => (
+                      <span key={t} className="rounded-full border border-line px-3 py-1 font-mono text-[11px] text-fg-muted">
+                        {t}
+                      </span>
+                    ))}
+                    <ChevronDown
+                      className={cn(
+                        "ml-1 size-4 text-fg-subtle transition-transform duration-300",
+                        isOpen && "rotate-180 text-accent",
+                      )}
+                    />
+                  </div>
+                </button>
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.35, ease: EASE }}
+                      className="overflow-hidden"
+                    >
+                      <div className="relative pb-7 md:pl-[calc(3rem+2rem)]">
+                        <p className="font-mono text-[11px] uppercase tracking-wider text-fg-subtle">Architecture</p>
+                        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-fg-muted">{p.architecture}</p>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
-              <p className="relative text-sm leading-relaxed text-fg-muted md:text-base">{p.summary}</p>
-              <div className="relative flex flex-wrap gap-2 md:justify-end">
-                {p.stack.map((t) => (
-                  <span key={t} className="rounded-full border border-line px-3 py-1 font-mono text-[11px] text-fg-muted">
-                    {t}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </Reveal>
-        ))}
+            </Reveal>
+          );
+        })}
       </ul>
     </div>
   );
@@ -286,16 +327,41 @@ function Lightbox({ project, onClose }: { project: FeaturedProject | null; onClo
           onClick={onClose}
         >
           <motion.div
-            className="relative h-[min(86svh,820px)] aspect-[1100/2392] overflow-hidden rounded-[2.5rem] border border-white/15 bg-[#0b0d10] p-[7px] shadow-2xl"
-            initial={{ scale: 0.85, y: 40, opacity: 0 }}
+            className={cn(
+              "relative grid max-h-[90svh] w-full overflow-y-auto rounded-[2rem] border border-line-strong bg-bg-elevated p-6 shadow-2xl sm:p-8",
+              project.architecture ? "max-w-3xl gap-8 md:grid-cols-[auto_1fr] md:items-center" : "max-w-md justify-center bg-transparent border-0 p-0 shadow-none",
+            )}
+            initial={{ scale: 0.9, y: 32, opacity: 0 }}
             animate={{ scale: 1, y: 0, opacity: 1 }}
-            exit={{ scale: 0.9, y: 20, opacity: 0 }}
-            transition={{ duration: 0.6, ease: EASE }}
+            exit={{ scale: 0.94, y: 16, opacity: 0 }}
+            transition={{ duration: 0.5, ease: EASE }}
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="relative h-full w-full overflow-hidden rounded-[2.1rem]">
-              <Image src={project.image} alt={project.imageAlt} fill sizes="420px" className="object-cover" priority />
+            <div className="mx-auto h-[min(68svh,620px)] aspect-[1100/2392] overflow-hidden rounded-[2.5rem] border border-white/15 bg-[#0b0d10] p-[7px] shadow-2xl">
+              <div className="relative h-full w-full overflow-hidden rounded-[2.1rem]">
+                <Image src={project.image} alt={project.imageAlt} fill sizes="420px" className="object-cover" priority />
+              </div>
             </div>
+            {project.architecture && (
+              <div className="space-y-5">
+                <div>
+                  <p className="font-mono text-xs uppercase tracking-wider text-fg-subtle">{project.category}</p>
+                  <h3 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">{project.title}</h3>
+                </div>
+                <p className="text-sm leading-relaxed text-fg-muted sm:text-base">{project.summary}</p>
+                <div className="rounded-2xl border border-line bg-surface/60 p-4">
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-accent">Architecture</p>
+                  <p className="mt-2 text-sm leading-relaxed text-fg-muted">{project.architecture}</p>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {project.stack.map((t) => (
+                    <span key={t} className="rounded-full border border-line px-3 py-1 font-mono text-[11px] text-fg-muted">
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
           </motion.div>
           <button
             ref={closeRef}

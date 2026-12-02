@@ -213,6 +213,7 @@ export type FeaturedProject = {
   status: string;
   summary: string;
   highlights: string[];
+  architecture?: string;
   stack: string[];
   image: string;
   imageAlt: string;
@@ -269,29 +270,6 @@ export const featuredProjects: FeaturedProject[] = [
     ],
   },
   {
-    slug: "wisewinn",
-    title: "Wisewinn",
-    category: "Gaming",
-    status: "Live",
-    summary:
-      "The interactive companion to Nigeria's first fully interactive TV game show. Viewers watch, play along in real time and win — with synced questions, countdowns, result reveals and leaderboards.",
-    highlights: [
-      "Real-time multiplayer gameplay over Ably",
-      "HLS live streaming with retry state machine",
-      "Paystack-powered ticket payments",
-    ],
-    stack: ["Flutter", "BLoC", "Ably", "Paystack", "Firebase"],
-    image: "/projects/salary4life.webp",
-    imageAlt: "Salary for Life app home screen showing the Hustle TV show, Hustle Numbers, Watch Ticket and Live Flip games",
-    accent: "#F5B544",
-    links: [
-      {
-        label: "Google Play",
-        href: "https://play.google.com/store/apps/details?id=com.salary4.life&pcampaignid=web_share",
-      },
-    ],
-  },
-  {
     slug: "smart-assist",
     title: "Smart Assist",
     category: "AI · Productivity",
@@ -303,6 +281,8 @@ export const featuredProjects: FeaturedProject[] = [
       "Never-forget follow-ups & bookings",
       "Built for ease of use & accessibility",
     ],
+    architecture:
+      "Built with BLoC state isolation for rapid reply threads, local reminder scheduling, and FCM-driven follow-up nudges so business owners never drop a customer commitment.",
     stack: ["Flutter", "BLoC", "Firebase", "FCM"],
     image: "/projects/smart-assist.webp",
     imageAlt: "Smart Assist onboarding screen: Your business phone now has an assistant",
@@ -321,6 +301,8 @@ export const featuredProjects: FeaturedProject[] = [
       "Centralised API error handling",
       "100+ downloads in month one",
     ],
+    architecture:
+      "Introduced a shared Dio/API error-handling layer, bi-weekly PR reviews, and modular feature boundaries across seven contributors to ship on schedule.",
     stack: ["Flutter", "Firebase", "Push Notifications"],
     image: "/projects/smart-campus.webp",
     imageAlt: "Smart Campus app feed with stories, a featured spring fest event and community posts",
@@ -329,23 +311,34 @@ export const featuredProjects: FeaturedProject[] = [
   },
 ];
 
-export const moreProjects = [
+export type MoreProject = {
+  title: string;
+  category: string;
+  summary: string;
+  architecture: string;
+  stack: string[];
+};
+
+export const moreProjects: MoreProject[] = [
   {
     title: "Glimere Commerce",
     category: "Fashion",
     summary: "Catalog-to-checkout shopping with optimised image loading and brand-led micro-animations.",
+    architecture: "Established Provider-based cart & catalog caching conventions for low-bandwidth browsing, contributing to +40% organic downloads.",
     stack: ["Flutter", "REST", "Animations"],
   },
   {
     title: "Wanna Chat",
     category: "Real-time",
     summary: "Community chat with image sharing, reaction chips, host badges and an animated, modal-driven UX.",
+    architecture: "BLoC-driven message stream with optimistic reaction updates, media picker integration, and host-role badge rendering.",
     stack: ["Flutter", "BLoC", "image_picker"],
   },
   {
     title: "Trivia Game",
     category: "Game",
     summary: "Layered answer tiles with vote-fill effects, card-flip transitions and a five-controller cosmic loader.",
+    architecture: "CustomPainter progress fills and coordinated multi-controller AnimationControllers for 60fps card flips and reveal sequences.",
     stack: ["Flutter", "CustomPainter", "Animations"],
   },
 ];
