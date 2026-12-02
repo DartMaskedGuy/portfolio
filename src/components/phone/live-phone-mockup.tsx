@@ -1,14 +1,14 @@
 "use client";
 
 import { AnimatePresence, motion, useInView, type PanInfo } from "motion/react";
-import { Layers, Radio, TrendingUp, type LucideIcon } from "lucide-react";
+import { Goal, Layers, Radio, type LucideIcon } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { EASE, cn } from "@/lib/utils";
 import { useDocumentVisible } from "@/lib/hooks";
 import { games, gameById } from "./games";
 import type { GameId, GameMeta } from "./types";
 
-const icons: Record<GameId, LucideIcon> = { trivia: Radio, multiplier: TrendingUp, flip: Layers };
+const icons: Record<GameId, LucideIcon> = { trivia: Radio, match: Layers, penalty: Goal };
 
 /**
  * A persistent phone that hosts several self-contained mini-games.

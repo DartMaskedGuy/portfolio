@@ -1,6 +1,6 @@
 import type { ComponentType } from "react";
 
-export type GameId = "trivia" | "multiplier" | "flip";
+export type GameId = "trivia" | "match" | "penalty";
 
 /** Props every mini-game receives from the phone shell. */
 export type GameProps = {

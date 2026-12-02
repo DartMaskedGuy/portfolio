@@ -74,8 +74,9 @@ export function Cursor() {
           height: ringSize,
           opacity: visible ? 1 : 0,
           scale: pressed ? 0.85 : 1,
-          backgroundColor: label ? "var(--accent)" : hovering ? "var(--glass-strong)" : "transparent",
-          borderColor: label ? "transparent" : hovering ? "var(--fg-muted)" : "var(--line-strong)",
+          // "transparent" isn't interpolatable in Motion — use a zero-alpha colour so fades animate.
+          backgroundColor: label ? "var(--accent)" : hovering ? "var(--glass-strong)" : "rgba(0,0,0,0)",
+          borderColor: label ? "rgba(0,0,0,0)" : hovering ? "var(--fg-muted)" : "var(--line-strong)",
         }}
         transition={{ type: "spring", stiffness: 400, damping: 30 }}
       >

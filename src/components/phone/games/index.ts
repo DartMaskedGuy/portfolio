@@ -1,6 +1,6 @@
 import type { GameId, GameMeta } from "../types";
-import { CardFlipDemo } from "./card-flip-demo";
-import { MultiplierDemo } from "./multiplier-demo";
+import { IconMatchDemo } from "./icon-match-demo";
+import { PenaltyDemo } from "./penalty-demo";
 import { TriviaDemo } from "./trivia-demo";
 
 export const games: GameMeta[] = [
@@ -9,30 +9,30 @@ export const games: GameMeta[] = [
     label: "Live Trivia",
     short: "Trivia",
     accent: "#F5B544",
-    skill: "Event-driven state, synced countdowns & server-authoritative scoring.",
+    skill: "Real-time room sync, synced countdowns & server-authoritative scoring.",
     telemetry: { top: "ws: connected", bottom: "build passing" },
     initialEvent: "emit(TimerTicked)",
     Component: TriviaDemo,
   },
   {
-    id: "multiplier",
-    label: "Multiplier",
-    short: "Rush",
-    accent: "#34d399",
-    skill: "Continuous 60fps streaming updates & race-safe cash-out locking.",
-    telemetry: { top: "tick: 16ms · 60fps", bottom: "lock: atomic" },
-    initialEvent: "bet: ₦500 queued",
-    Component: MultiplierDemo,
+    id: "match",
+    label: "Icon Match",
+    short: "Match",
+    accent: "#a78bfa",
+    skill: "Tactile 3D card flips, clean state transitions & a snappy reset loop.",
+    telemetry: { top: "anim: 60fps", bottom: "state: local" },
+    initialEvent: "state: idle",
+    Component: IconMatchDemo,
   },
   {
-    id: "flip",
-    label: "Card Flip",
-    short: "Flip",
-    accent: "#a78bfa",
-    skill: "Tactile 3D transforms, spring physics & optimistic UI state.",
-    telemetry: { top: "anim: 60fps", bottom: "optimistic: on" },
-    initialEvent: "state: synced",
-    Component: CardFlipDemo,
+    id: "penalty",
+    label: "Penalty Kick",
+    short: "Penalty",
+    accent: "#34d399",
+    skill: "Shot-clock timing, spring-physics dives & instant touch feedback.",
+    telemetry: { top: "clock: 100ms tick", bottom: "input: <16ms" },
+    initialEvent: "emit(ShotClockTicked)",
+    Component: PenaltyDemo,
   },
 ];
 
